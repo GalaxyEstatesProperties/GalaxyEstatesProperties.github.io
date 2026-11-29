@@ -24,7 +24,7 @@ ENDPOINT = "https://api.indexnow.org/indexnow"
 
 
 def key():
-    for f in glob.glob("[0-9a-f]" * 32 + ".txt"):
+    for f in sorted(glob.glob("[0-9a-f]" * 32 + ".txt")):
         k = open(f, encoding="utf-8").read().strip()
         if f == k + ".txt":
             return k
