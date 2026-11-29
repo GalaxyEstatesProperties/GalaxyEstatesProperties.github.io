@@ -1,11 +1,12 @@
 # After each successful Pages deploy, tell Bing (IndexNow) which pages changed, so they are crawled sooner.
 # Sends only public page addresses. The key in the site root is public by design.
+# "Run workflow" (manual) sends every indexable page once.
 name: IndexNow
 on:
   workflow_run:
     workflows: ["pages-build-deployment"]
     types: [completed]
-  workflow_dispatch:   # "Run workflow" sends every indexable page once
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -18,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-                    ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 2
       - name: Tell Bing which pages changed
         run: |
@@ -27,17 +28,3 @@ jobs:
           else
             python3 tools/indexnow.py --base HEAD~1 --head HEAD
           fi
-                - name: Submit URLs to IndexNow
-        run: |
-          curl -X POST "https://api.indexnow.org/indexnow" \
-            -H "Content-Type: application/json; charset=utf-8" \
-            -d '{
-              "host": "yourdomain.com",
-              "key": "59dbd5e314b2442ba3f407d4b7d96d1b",
-              "keyLocation": "https://yourdomain.com/59dbd5e314b2442ba3f407d4b7d96d1b.txt",
-              "urlList": [
-                "https://yourdomain.com/",
-                "https://yourdomain.com/page-2",
-                "https://yourdomain.com/page-3"
-              ]
-            }'
