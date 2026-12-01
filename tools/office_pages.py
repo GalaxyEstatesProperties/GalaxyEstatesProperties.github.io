@@ -1,6 +1,6 @@
 """Landing pages for "commercial office space in <area>" searches, built from the live projects.html (same shell and cards).
 Run from the site folder: python3 tools/office_pages.py"""
-import re, html
+import json, os, re, html
 
 SITE = "https://galaxyestatesproperties.co.in/"
 PAGES = [
@@ -28,7 +28,7 @@ def meta(h, old_title, title, desc, url):
 
 old_title = re.search(r"<title>(.*?)</title>", head).group(1)
 for fname, area, short, intro, ids in PAGES:
-    title = html.escape(f"Commercial Office Space in {area} – Offices for Sale & Lease | Galaxy Estates Properties", quote=False)
+    title = html.escape(json.load(open(os.path.join(os.path.dirname(__file__), "titles.json"), encoding="utf-8"))[fname[:-5]], quote=False)
     desc = html.escape(f"Commercial office space in {area}: {len(ids)} projects with sizes, RERA numbers and availability. {intro} Call +91 84880 62309.")
     others = " · ".join(f'<a href="{f}">{s}</a>' for f, _, s, _, _ in PAGES if f != fname)
     body = f"""<main id="main">

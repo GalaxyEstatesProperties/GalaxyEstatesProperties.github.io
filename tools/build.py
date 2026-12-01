@@ -136,7 +136,10 @@ CSP = ("default-src 'self'; "
 
 SITE_URL = "https://galaxyestatesproperties.co.in/"
 
+TITLES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "titles.json"), encoding="utf-8"))
+
 def head(title, desc, page, extra="", fname="index"):
+    title = TITLES.get(fname, title)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
