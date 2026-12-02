@@ -793,7 +793,16 @@ def t3d_section(p):
     <p class="detail-source">{E(c["note"])}</p>
   </div>
 </section>
-<script type="application/json" id="t3d-{p['id']}">{json.dumps(c, ensure_ascii=False)}</script>"""
+{t3d_data(p['id'], json.dumps(c, ensure_ascii=False))}"""
+
+def t3d_data(pid, data):
+    # data over 500 KB goes in its own file so the page stays small enough for search engines to read whole
+    if len(data) < 500000:
+        return f'<script type="application/json" id="t3d-{pid}">{data}</script>'
+    os.makedirs(os.path.join(OUT, 'assets', 'geo'), exist_ok=True)
+    with open(os.path.join(OUT, 'assets', 'geo', f't3d-{pid}.js'), 'w', encoding='utf-8') as f:
+        f.write("(function(){var s=document.createElement('script');s.type='application/json';s.id='t3d-%s';s.textContent=%s;document.head.appendChild(s)})();" % (pid, json.dumps(data, ensure_ascii=False)))
+    return f'<script src="assets/geo/t3d-{pid}.js" defer></script>'
 
 def gallery_section(p):
     """official images and specifications for projects that have <id>/gallery.json.
