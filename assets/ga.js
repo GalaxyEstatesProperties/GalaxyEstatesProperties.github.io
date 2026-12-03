@@ -8,3 +8,8 @@ b.addEventListener("click",function(e){var a=e.target.getAttribute("data-a");if(
 if(v==="yes")load();
 function init(){if(v!=="yes"&&v!=="no")bar();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-analytics-choice]"))bar()})}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init()})();
+(function(){function ev(m){window.gtag&&gtag("event","generate_lead",{method:m,page_path:location.pathname})}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-whatsapp],a[href^=\"tel:\"]");if(a)ev(a.hasAttribute("data-whatsapp")?"whatsapp":"call")},!0);
+function w(n){if(n.__g)return;n.__g=1;new MutationObserver(function(){n.classList.contains("show")&&ev("form")}).observe(n,{attributes:!0,attributeFilter:["class"]})}
+function s(){document.querySelectorAll(".form-success").forEach(w)}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",s):s()})();
