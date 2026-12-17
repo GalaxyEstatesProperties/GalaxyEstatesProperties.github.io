@@ -21,3 +21,6 @@
 .gp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .gp-cards article{border:1px solid rgba(201,169,98,.3);border-radius:14px;padding:22px}
 .gp-cards h3{font-size:1.15rem;margin-bottom:8px}
+.gp-table table{width:100%;border-collapse:collapse;text-align:left}
+.gp-table th,.gp-table td{padding:12px 14px;border-bottom:1px solid rgba(201,169,98,.3);vertical-align:top}
+@media (max-width:600px){.gp-table thead{display:none}.gp-table th,.gp-table td{display:block;padding:6px 0}.gp-table td{border-bottom:1px solid rgba(201,169,98,.3);padding-bottom:12px}.gp-table tbody th{border:0;padding-top:12px}}
