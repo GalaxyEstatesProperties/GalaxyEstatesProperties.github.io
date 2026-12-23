@@ -21,8 +21,11 @@ head, rest = src.split('<main id="main">', 1)
 tail = rest.split("</main>", 1)[1]
 cards = {m.group(1): m.group(0) for m in re.finditer(r'<article class="project-card[^>]*data-pid="([^"]+)".*?</article>', src, re.S)}
 
+DESCS = json.load(open(os.path.join(os.path.dirname(__file__), "descriptions.json"), encoding="utf-8"))
+
 def meta(h, old_title, title, desc, url):
     h = h.replace(old_title, title)
+    desc = html.escape(DESCS.get(url.rsplit("/", 1)[1][:-5], desc), quote=True)
     h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m.group(1) + desc, h)
     return re.sub(r'(<meta property="og:url" content="|<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url, h)
 
